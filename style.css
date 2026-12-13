@@ -1,0 +1,795 @@
+/* =====================================================
+   style.css  -  all the design of the portfolio
+   Tip: in VS Code press Ctrl+F to search for a class name
+   (for example .btn or .hero) and change the values.
+   ===================================================== */
+
+/* ===== 1. COLORS AND FONTS
+   Change a color here once and it updates on the whole page.
+   --a = blue, --t = teal, --w = gold, --bg = page background, --tx = text color ===== */
+:root {
+  --bg: #060b18;
+  --surf: rgba(13, 21, 44, .66);
+  --line: rgba(150, 180, 255, .15);
+  --tx: #eaf0ff;
+  --mu: #9aa8c9;
+  --a: #4f8cff;
+  --t: #2dd4bf;
+  --w: #f5b86b;
+  --display: "Sora", "Trebuchet MS", sans-serif;
+  --body: "DM Sans", system-ui, sans-serif;
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+/* ===== 2. RESET
+   Makes widths and spacing behave in a predictable way ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box
+}
+
+/* ===== 3. PAGE BASICS
+   Smooth scrolling, body font and text color ===== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font: 1.04rem/1.7 var(--body)
+}
+
+a {
+  color: inherit
+}
+
+:focus-visible {
+  outline: 2px solid var(--t);
+  outline-offset: 3px
+}
+
+/* ===== 4. BACKGROUND
+   #mesh = blue glow + faint grid, #bg = the 3D canvas, #vig = dark edges ===== */
+#mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(60rem 40rem at 85% 8%, rgba(79, 140, 255, .18), transparent 60%), radial-gradient(50rem 36rem at 5% 70%, rgba(45, 212, 191, .1), transparent 60%), #060b18
+}
+
+#mesh::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(150, 180, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(150, 180, 255, .05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%)
+}
+
+#bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none
+}
+
+#vig {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(2, 4, 12, .65))
+}
+
+/* ===== 5. SCROLL PROGRESS LINE (thin colored line at the very top) ===== */
+#prog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  z-index: 40;
+  background: linear-gradient(90deg, var(--a), var(--t))
+}
+
+/* ===== 6. CONTENT CONTAINER
+   Centers the content and limits its width ===== */
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0 1.3rem
+}
+
+/* ===== 7. TOP MENU (sticky header with links) ===== */
+header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: rgba(6, 11, 24, .72);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line)
+}
+
+header .in {
+  max-width: 70rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem 1.3rem
+}
+
+.logo {
+  font: 800 1.15rem var(--display);
+  text-decoration: none;
+  white-space: nowrap
+}
+
+.logo span {
+  color: var(--t)
+}
+
+nav {
+  display: flex;
+  gap: .2rem;
+  overflow-x: auto;
+  margin-left: auto;
+  scrollbar-width: none
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--mu);
+  white-space: nowrap;
+  font-size: .92rem;
+  padding: .4rem .75rem;
+  border-radius: 2rem;
+  transition: .2s
+}
+
+nav a:hover,
+nav a.on {
+  color: var(--tx);
+  background: rgba(255, 255, 255, .07)
+}
+
+.hire {
+  white-space: nowrap;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .92rem;
+  padding: .55rem 1.1rem;
+  border-radius: .7rem;
+  background: var(--tx);
+  color: #060b18
+}
+
+/* ===== 8. BUTTONS ===== */
+.btn {
+  display: inline-block;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font: 600 1rem var(--body);
+  padding: .85rem 1.5rem;
+  border-radius: .8rem;
+  text-decoration: none;
+  margin: 0 .6rem .6rem 0;
+  background: linear-gradient(135deg, var(--a), #6a5cf6);
+  color: #fff;
+  box-shadow: 0 12px 34px rgba(79, 140, 255, .32);
+  transition: transform .2s
+}
+
+.btn:hover {
+  transform: translateY(-2px)
+}
+
+.btn.ghost {
+  background: var(--surf);
+  border-color: var(--line);
+  box-shadow: none;
+  backdrop-filter: blur(8px)
+}
+
+.btn.wa {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  box-shadow: 0 12px 30px rgba(34, 197, 94, .25)
+}
+
+/* hero */
+/* ===== 9. HERO SECTION (the first screen with your name) ===== */
+.hero {
+  min-height: calc(100vh - 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 46rem);
+  gap: 3rem;
+  align-items: center;
+  padding: 3rem 0 4rem
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .4rem 1rem;
+  border-radius: 2rem;
+  border: 1px solid var(--line);
+  background: var(--surf);
+  font-size: .88rem;
+  color: var(--mu);
+  margin-bottom: 1.3rem
+}
+
+.badge::before {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, .2)
+}
+
+h1 {
+  font: 800 clamp(2.5rem, 6.4vw, 4.6rem)/1.04 var(--display);
+  letter-spacing: -.04em;
+  margin: 0
+}
+
+h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--a), var(--t));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent
+}
+
+.role {
+  font: 600 clamp(1.1rem, 2.6vw, 1.45rem) var(--display);
+  color: var(--w);
+  margin: 1rem 0 1rem
+}
+
+.lead {
+  color: var(--mu);
+  max-width: 33rem;
+  font-size: 1.12rem;
+  margin: 0 0 1.8rem
+}
+
+.stats {
+  display: flex;
+  gap: 2.2rem;
+  margin-top: 1.6rem;
+  flex-wrap: wrap
+}
+
+.stats div {
+  font: 800 2rem var(--display);
+  line-height: 1.1
+}
+
+.stats small {
+  display: block;
+  font: 500 .88rem var(--body);
+  color: var(--mu);
+  margin-top: .2rem
+}
+
+/* sections */
+/* ===== 10. COMMON STYLE FOR ALL SECTIONS (spacing, small label, headings) ===== */
+section {
+  padding: 4.5rem 0
+}
+
+.kick {
+  color: var(--t);
+  font: 600 .85rem var(--display);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: .6rem
+}
+
+h2 {
+  font: 800 clamp(1.9rem, 4.6vw, 2.7rem)/1.12 var(--display);
+  letter-spacing: -.03em;
+  margin: 0 0 .8rem
+}
+
+.sub {
+  color: var(--mu);
+  max-width: 36rem;
+  margin: 0 0 2.2rem
+}
+
+/* ===== 11. GLASS CARDS (the see-through boxes used all over the page) ===== */
+.glass {
+  border: 1px solid transparent;
+  border-radius: 1.2rem;
+  padding: 1.4rem;
+  background: linear-gradient(var(--surf), var(--surf)) padding-box, linear-gradient(135deg, rgba(79, 140, 255, .65), rgba(255, 255, 255, .05) 45%, rgba(45, 212, 191, .4)) border-box;
+  backdrop-filter: blur(12px)
+}
+
+.glass h3 {
+  font: 700 1.15rem var(--display);
+  margin: 0 0 .35rem
+}
+
+.glass p {
+  color: var(--mu);
+  margin: 0 0 .6rem;
+  font-size: .98rem
+}
+
+/* ===== 12. CARD GRID (cards sit in rows and wrap on small screens) ===== */
+.grid {
+  display: grid;
+  gap: 1.3rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr))
+}
+
+/* ===== 13. ABOUT SECTION (round photo and fact boxes) ===== */
+.about {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1.3fr .7fr;
+  align-items: start
+}
+
+.about p {
+  color: var(--mu);
+  margin: 0 0 1rem;
+  font-size: 1.06rem
+}
+
+.facts {
+  display: grid;
+  gap: .8rem
+}
+
+.facts div {
+  padding: .9rem 1.1rem;
+  border-radius: .9rem;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line)
+}
+
+.facts small {
+  display: block;
+  color: var(--mu);
+  font-size: .8rem
+}
+
+.facts b {
+  font: 600 1rem var(--display)
+}
+
+/* ===== 14. SERVICES (icon boxes) ===== */
+.ico {
+  width: 3rem;
+  height: 3rem;
+  border-radius: .9rem;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, rgba(79, 140, 255, .25), rgba(45, 212, 191, .2));
+  border: 1px solid var(--line)
+}
+
+.ico svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  stroke: var(--t);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+/* ===== 15. SKILL BARS ===== */
+.bar b {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+  margin: 1rem 0 .4rem;
+  font-size: .97rem
+}
+
+.bar b span {
+  color: var(--mu)
+}
+
+.bar i {
+  display: block;
+  height: .5rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, .09);
+  overflow: hidden
+}
+
+.bar i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, var(--a), var(--t));
+  transition: width 1.3s cubic-bezier(.2, .8, .2, 1)
+}
+
+.in .bar i::before {
+  width: var(--w)
+}
+
+/* ===== 16. PROJECT CARDS ===== */
+.proj {
+  padding: 0;
+  overflow: hidden;
+  transition: transform .3s, box-shadow .3s
+}
+
+.proj:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 50px rgba(79, 140, 255, .18)
+}
+
+.thumb {
+  height: 9.5rem;
+  position: relative;
+  padding: 2rem 1.2rem 1rem
+}
+
+.thumb::before {
+  content: "";
+  position: absolute;
+  top: .8rem;
+  left: 1rem;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: #fff7;
+  box-shadow: .9rem 0 #fff7, 1.8rem 0 #fff7
+}
+
+.thumb u {
+  display: block;
+  height: .55rem;
+  border-radius: .3rem;
+  background: rgba(255, 255, 255, .5);
+  margin-bottom: .55rem;
+  width: 70%
+}
+
+.thumb u+u {
+  width: 90%;
+  opacity: .55
+}
+
+.thumb u+u+u {
+  width: 55%;
+  opacity: .4
+}
+
+.t1 {
+  background: linear-gradient(135deg, #2a56d6, #2dd4bf)
+}
+
+.t2 {
+  background: linear-gradient(135deg, #6a3df0, #4f8cff)
+}
+
+.t3 {
+  background: linear-gradient(135deg, #0f8a8a, #2a56d6)
+}
+
+.pb {
+  padding: 1.3rem 1.4rem 1.4rem
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .6rem 0 .9rem
+}
+
+.tags span {
+  font-size: .8rem;
+  padding: .15rem .7rem;
+  border-radius: 2rem;
+  background: rgba(79, 140, 255, .16);
+  color: #9cbcff
+}
+
+.pb a {
+  color: var(--t);
+  font-weight: 600;
+  font-size: .95rem;
+  margin-right: 1.1rem;
+  text-decoration: none
+}
+
+.pb a:hover {
+  text-decoration: underline
+}
+
+/* ===== 17. EXPERIENCE AND EDUCATION TIMELINES ===== */
+.two {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: 1fr 1fr
+}
+
+.two h3.h {
+  font: 800 1.5rem var(--display);
+  margin: 0 0 1.3rem
+}
+
+.tl {
+  position: relative;
+  padding-left: 1.7rem;
+  display: grid;
+  gap: 1.1rem
+}
+
+.tl::before {
+  content: "";
+  position: absolute;
+  left: .4rem;
+  top: .4rem;
+  bottom: .4rem;
+  width: 2px;
+  background: linear-gradient(var(--a), var(--t))
+}
+
+.tl .glass {
+  position: relative
+}
+
+.tl .glass::after {
+  content: "";
+  position: absolute;
+  left: -1.7rem;
+  top: 1.6rem;
+  width: .85rem;
+  height: .85rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--t)
+}
+
+.when {
+  color: var(--w);
+  font-size: .88rem;
+  font-weight: 600;
+  margin-bottom: .2rem
+}
+
+/* ===== 18. CERTIFICATE CARDS ===== */
+.cert {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cert-img {
+  display: block;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cert-img img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.4s;
+}
+
+.cert-img:hover img {
+  transform: scale(1.04);
+}
+
+.cert-info {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+/* ===== 19. CONTACT SECTION ===== */
+.cta {
+  display: grid;
+  gap: 2.2rem;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  padding: 2.4rem
+}
+
+.cta h2 {
+  margin-bottom: .8rem
+}
+
+.rows {
+  display: grid;
+  gap: .8rem
+}
+
+.rows div {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .8rem 1rem;
+  border-radius: .9rem;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line)
+}
+
+.rows small {
+  display: block;
+  color: var(--mu);
+  font-size: .8rem;
+  line-height: 1.2
+}
+
+.rows a,
+.rows .v {
+  font: 600 1.02rem var(--display);
+  text-decoration: none;
+  word-break: break-all
+}
+
+.ci {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: .7rem;
+  display: grid;
+  place-items: center;
+  background: rgba(79, 140, 255, .18)
+}
+
+.ci svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke: var(--a);
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+/* ===== 20. FOOTER ===== */
+footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--line);
+  padding: 1.6rem 1.3rem 2.4rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-width: 70rem;
+  margin: 0 auto;
+  color: var(--mu);
+  font-size: .9rem
+}
+
+footer a {
+  text-decoration: none;
+  margin-left: 1.2rem
+}
+
+footer a:hover {
+  color: var(--tx)
+}
+
+/* ===== 21. FADE-IN WHEN SCROLLING (works with js/script.js) ===== */
+.rv {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s, transform .8s
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none
+}
+
+/* ===== 22. MOBILE AND TABLET
+   Rules inside this block only apply on screens narrower than the number shown ===== */
+@media (max-width:860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 2rem
+  }
+
+  .about,
+  .two,
+  .cta {
+    grid-template-columns: 1fr
+  }
+
+  .hire,
+  .logo span {
+    display: none
+  }
+
+  nav {
+    margin-left: 0
+  }
+
+  .cta {
+    padding: 1.5rem
+  }
+}
+
+/* ===== 23. ACCESSIBILITY
+   Turns animations off for people who ask their device for less motion ===== */
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto
+  }
+
+  .rv {
+    opacity: 1;
+    transform: none;
+    transition: none
+  }
+
+  .proj {
+    transition: none
+  }
+
+  .bar i::before {
+    transition: none;
+    width: var(--w)
+  }
+}
+
+.pcirc {
+  float: left;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  padding: 4px;
+  margin: .2rem 1.5rem .8rem 0;
+  background: conic-gradient(from 200deg, var(--a), var(--t), var(--w), var(--a));
+  box-shadow: 0 0 56px rgba(79, 140, 255, .3);
+  position: relative
+}
+
+.pcirc img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 3px solid var(--bg)
+}
+
+.pcirc::after {
+  content: "";
+  position: absolute;
+  right: .5rem;
+  bottom: .6rem;
+  width: .9rem;
+  height: .9rem;
+  border-radius: 50%;
+  background: #34d399;
+  border: 3px solid var(--bg)
+}
